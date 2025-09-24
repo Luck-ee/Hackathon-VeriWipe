@@ -9,31 +9,31 @@ const HeroSection = () => {
     { 
       platform: 'Windows', 
       icon: Monitor, 
-      file: 'SecureWipe-Windows.exe',
+      file: '/downloads/SecureWipe-Windows.exe',
       description: 'Desktop application for Windows 10/11'
     },
     { 
       platform: 'macOS', 
       icon: Monitor, 
-      file: 'SecureWipe-macOS.dmg',
+      file: '/downloads/SecureWipe-macOS.dmg',
       description: 'Desktop application for macOS 10.15+'
     },
     { 
       platform: 'Linux', 
       icon: Monitor, 
-      file: 'SecureWipe-Linux.AppImage',
+      file: '/downloads/SecureWipe-Linux.AppImage',
       description: 'Desktop application for Linux distributions'
     },
     { 
       platform: 'Android', 
       icon: Smartphone, 
-      file: 'SecureWipe-Android.apk',
+      file: '/downloads/SecureWipe-Android.apk',
       description: 'Mobile application for Android devices'
     },
     { 
       platform: 'Bootable ISO', 
       icon: Disc, 
-      file: 'SecureWipe-Live.iso',
+      file: '/downloads/SecureWipe-Live.iso',
       description: 'Bootable USB/DVD for offline wiping'
     },
   ];
@@ -128,10 +128,13 @@ const HeroSection = () => {
                 </p>
               </div>
               
-              <Button size="lg" className="btn-hero">
-                <Download className="h-5 w-5 mr-2" />
-                Download {selectedOption.platform} Version
-              </Button>
+              {/* ✅ Fixed Download Button */}
+              <a href={selectedOption.file} download>
+                <Button size="lg" className="btn-hero">
+                  <Download className="h-5 w-5 mr-2" />
+                  Download {selectedOption.platform} Version
+                </Button>
+              </a>
             </div>
           </div>
 
