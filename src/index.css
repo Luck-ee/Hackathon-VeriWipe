@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Data Wiping Service Design System - Clean, Professional, Security-Focused */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Blue for trust, Dark for security */
+    --background: 0 0% 98%;
+    --foreground: 224 22% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 22% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 22% 12%;
+
+    /* Primary - Subtle Blue for key actions */
+    --primary: 215 20% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 215 25% 25%;
+
+    /* Secondary Dark - Professional */
+    --secondary: 224 22% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 224 15% 20%;
+
+    /* Neutral Grays */
+    --muted: 224 12% 95%;
+    --muted-foreground: 224 10% 55%;
+
+    --accent: 224 12% 92%;
+    --accent-foreground: 224 22% 12%;
+
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 224 12% 90%;
+    --input: 224 12% 90%;
+    --ring: 214 84% 56%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Smooth scrolling for navigation */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+}
+
+@layer components {
+  /* Navigation Styles */
+  .nav-link {
+    @apply text-muted-foreground hover:text-primary transition-colors duration-300 font-medium cursor-pointer;
+  }
+  
+  .nav-link.active {
+    @apply text-primary;
+  }
+
+  /* Button Variants */
+  .btn-hero {
+    @apply bg-primary hover:bg-primary-dark text-primary-foreground px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary hover:bg-secondary-light text-secondary-foreground px-6 py-3 rounded-lg font-medium transition-all duration-300;
+  }
+
+  /* Card Styles */
+  .feature-card {
+    @apply bg-card border border-border rounded-xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  /* Section Styles */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-24;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 640px) {
+    .feature-card {
+      @apply p-4;
+    }
+    
+    .section-padding {
+      @apply py-8;
+    }
+  }
+
+  /* Upload Zone */
+  .upload-zone {
+    @apply border-2 border-dashed border-border hover:border-primary bg-accent/30 rounded-xl p-8 text-center transition-colors duration-300 cursor-pointer;
+  }
+  
+  .upload-zone.dragover {
+    @apply border-primary bg-accent/60;
+  }
+
+  /* Status Indicators */
+  .status-success {
+    @apply bg-success text-success-foreground;
+  }
+  
+  .status-warning {
+    @apply bg-warning text-warning-foreground;
+  }
+  
+  .status-error {
+    @apply bg-destructive text-destructive-foreground;
+  }
+}
